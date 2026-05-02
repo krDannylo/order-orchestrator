@@ -1,0 +1,24 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrderStatus {
+  RECEIVED
+  PROCESSING
+  COMPLETED
+  FAILED_ENRICHMENT
+}
+
+model Order {
+  id              String   @id @default(uuid())
+  orderId         String   @unique
+  idempotencyKey  String   @unique
+  customerEmail   String
+  customerName    String
+  createdAt       DateTime @default(now())
+}
