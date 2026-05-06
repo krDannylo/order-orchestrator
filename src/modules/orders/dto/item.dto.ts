@@ -1,3 +1,4 @@
+import { Type } from 'class-transformer';
 import {
   IsCurrency,
   IsNotEmpty,
@@ -18,8 +19,8 @@ export class ItemDto {
   @Min(1)
   readonly qty: number;
 
-  @IsString()
-  @IsNotEmpty()
-  @IsCurrency()
+  @IsNumber()
+  @Min(0)
+  @Type(() => Number)
   readonly unitPrice: number;
 }

@@ -14,11 +14,40 @@ enum OrderStatus {
   FAILED_ENRICHMENT
 }
 
+enum IdempotencyStatus {
+  PROCESSING
+  SUCCESS
+  FAILED
+}
+
 model Order {
   id              String   @id @default(uuid())
   orderId         String   @unique
-  idempotencyKey  String   @unique
-  customerEmail   String
   customerName    String
+  customerEmail   String
+  status          OrderStatus
+
+  createdAt       DateTime @default(now())
+
+  items OrderItem[]
+}
+
+model OrderItem {
+  id         String  @id @default(uuid())
+  sku        String
+  qty        Int
+  unitPrice  Decimal
+
+  orderId    String
+  order      Order   @relation(fields: [orderId], references: [id])
+}
+
+model Idempotency {
+  id              String   @id @default(uuid())
+  idempotencyKey  String   @unique
+  status          IdempotencyStatus
+  response        Json?
+  orderId         String?
+
   createdAt       DateTime @default(now())
 }
